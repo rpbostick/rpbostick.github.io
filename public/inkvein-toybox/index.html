@@ -245,9 +245,24 @@ a:hover{color:#dfe8f4}
 .lt-credit{flex:none; font-family:var(--oswald); font-size:1.02cqw; letter-spacing:.05em; text-transform:uppercase; color:var(--soft); text-align:center; margin-top:.8cqw; opacity:.85; line-height:1.5}
 
 @media screen and (min-width:900px){
+  :root[data-sheet-pos="left"] .app{margin-left:0; margin-right:auto}
+  :root[data-sheet-pos="middle"] .app{margin-left:auto; margin-right:auto}
+  :root[data-sheet-pos="right"] .app{margin-left:auto; margin-right:0}
+  :root[data-sheet-pos="left"] .apphead h1,
+  :root[data-sheet-pos="left"] .toolbar{justify-content:flex-start}
+  :root[data-sheet-pos="middle"] .apphead h1,
+  :root[data-sheet-pos="middle"] .toolbar{justify-content:center}
+  :root[data-sheet-pos="right"] .apphead h1,
+  :root[data-sheet-pos="right"] .toolbar{justify-content:flex-end}
+  :root[data-sheet-pos="left"] .tagline{text-align:left}
+  :root[data-sheet-pos="middle"] .tagline{text-align:center}
+  :root[data-sheet-pos="right"] .tagline{text-align:right}
   [data-sheet-pos="left"] #sheetHost{justify-content:flex-start}
   [data-sheet-pos="middle"] #sheetHost{justify-content:center}
   [data-sheet-pos="right"] #sheetHost{justify-content:flex-end}
+  [data-sheet-pos="left"] #pagesSlot{align-items:flex-start}
+  [data-sheet-pos="middle"] #pagesSlot{align-items:center}
+  [data-sheet-pos="right"] #pagesSlot{align-items:flex-end}
 }
 @media (max-width:760px){
   .app{padding:10px 12px 44px}
