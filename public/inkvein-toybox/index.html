@@ -58,6 +58,9 @@ a:hover{color:#dfe8f4}
 .apphead h1 .subtitle{font-family:var(--oswald); font-weight:600; font-size:clamp(14px,1.5vw,20px); letter-spacing:.16em; text-transform:uppercase; color:var(--accent)}
 .tagline{margin:0; color:var(--muted); font-size:14px}
 .toolbar{display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center}
+.seedline{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px}
+.seedline .seedlabel{font-family:var(--oswald); font-weight:600; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:#a9a59b}
+.seedline code#seed{font-family:var(--type); font-size:12.5px; color:#e6e1d5; background:#0d0f14; border:1px solid #3a4150; border-radius:3px; padding:3px 7px; max-width:min(420px,70vw); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .seg{display:inline-flex; border:1px solid #3a4150; border-radius:3px; overflow:hidden}
 .seg button{font-family:var(--oswald); font-weight:500; font-size:11.5px; letter-spacing:.09em; text-transform:uppercase; background:#0d0f14; color:#a9a59b; border:0; padding:7px 10px; cursor:pointer}
 .seg button + button{border-left:1px solid #3a4150}
@@ -141,6 +144,18 @@ a:hover{color:#dfe8f4}
 .ed:focus{background:rgba(128,148,180,.16); box-shadow:0 0 0 1px rgba(128,148,180,.5)}
 .ed:empty::before{content:attr(data-ph); color:var(--soft); opacity:.45; font-style:italic}
 .edited{text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:2px; text-decoration-thickness:1px}
+.field-reset{position:absolute; flex:none; border:0; background:none; color:var(--accent); font-family:var(--oswald); font-weight:600; line-height:1; padding:0 .12em; margin:0; cursor:pointer; opacity:.82; align-self:center}
+.sheet.bm .field-reset{font-size:2.35cqw}
+.sheet.lt .field-reset{font-size:1.35cqw}
+.field-reset:hover{opacity:1; text-decoration:underline; text-underline-offset:1px}
+.field-reset:focus-visible{outline:1px solid var(--accent); outline-offset:1px}
+.field-reset[hidden]{display:none}
+.talents-wrap{position:relative; flex:1; min-height:15cqw; display:flex; min-width:0}
+.talents-wrap .talents{flex:1; min-height:0; width:100%}
+.talents-wrap .field-reset{position:absolute; top:.65cqw; right:.85cqw}
+.lt-tbox-wrap{position:relative; flex:1; min-height:0; display:flex; min-width:0}
+.lt-tbox-wrap .lt-tbox{flex:1; min-height:0; width:100%}
+.lt-tbox-wrap .field-reset{position:absolute; top:.55cqw; right:.75cqw}
 .sheet [contenteditable]::-webkit-scrollbar{display:none}
 
 
@@ -154,7 +169,7 @@ a:hover{color:#dfe8f4}
 
 
 .sheet.bm{aspect-ratio:180/432; padding:3.6cqw 4cqw 3.4cqw; border:1.25cqw solid var(--ink); display:flex; flex-direction:column; gap:1.55cqw; font-size:3cqw}
-.sheet.bm .bar{display:flex; align-items:baseline; gap:1.8cqw; border:.8cqw solid var(--ink); padding:1cqw 1.6cqw .75cqw; font-family:var(--oswald); font-weight:700; letter-spacing:.045em; line-height:1.02; text-transform:uppercase; flex:none}
+.sheet.bm .bar{position:relative; display:flex; align-items:baseline; gap:1.8cqw; border:.8cqw solid var(--ink); padding:1cqw 1.6cqw .75cqw; font-family:var(--oswald); font-weight:700; letter-spacing:.045em; line-height:1.02; text-transform:uppercase; flex:none}
 .sheet.bm .bar .lbl{font-size:4.5cqw; flex:none; white-space:nowrap}
 .sheet.bm .bar .val{flex:1; min-width:0; font-family:var(--type); font-weight:400; font-size:3.3cqw; letter-spacing:0; text-transform:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-bottom:.2cqw}
 .sheet.bm .bar.bg .val{font-size:2.95cqw}
@@ -165,16 +180,16 @@ a:hover{color:#dfe8f4}
 .panel{min-width:0}
 .head{display:inline-flex; align-items:baseline; gap:.8cqw; border:.8cqw solid var(--ink); padding:.55cqw 1.3cqw .4cqw; font-family:var(--oswald); font-weight:700; font-size:4.15cqw; letter-spacing:.04em; line-height:1.1; text-transform:uppercase; margin-bottom:1.15cqw; white-space:nowrap; max-width:100%}
 .rows{display:flex; flex-direction:column; gap:.7cqw}
-.row{display:flex; align-items:flex-end; gap:1cqw; min-width:0}
+.row{position:relative; display:flex; align-items:flex-end; gap:1cqw; min-width:0}
 .row .k{flex:none; font-family:var(--oswald); font-weight:600; font-size:3.65cqw; letter-spacing:.03em; line-height:1.15; white-space:nowrap}
 .row .v{flex:1; min-width:0; font-size:2.95cqw; line-height:1.15; border-bottom:.4cqw solid var(--rule); padding:0 .3cqw .28cqw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:3.6cqw}
 .hpwrap{display:flex; align-items:flex-end; gap:.6cqw; flex:1; min-width:0}
-.hpf{flex:1; min-width:0; display:flex; flex-direction:column; gap:0}
+.hpf{position:relative; flex:1; min-width:0; display:flex; flex-direction:column; gap:0}
 .hpf .mini{font-family:var(--serif); font-style:italic; font-size:1.75cqw; color:var(--soft); line-height:1; text-align:center; letter-spacing:0}
 .hpf .v{border-bottom:.4cqw solid var(--rule); font-size:2.95cqw; text-align:center; padding:.1cqw .2cqw .15cqw; line-height:1.1; min-height:3.4cqw}
 .hpslash{font-family:var(--oswald); font-size:3.6cqw; line-height:1; padding-bottom:.4cqw}
 
-.abrow{display:grid; grid-template-columns:auto 6.3cqw 1fr; gap:.9cqw; align-items:center; margin-bottom:.55cqw}
+.abrow{position:relative; display:grid; grid-template-columns:auto 6.3cqw 1fr; gap:.9cqw; align-items:center; margin-bottom:.55cqw}
 .ablabel,.lt-ablabel,.weapon-label{font-family:var(--oswald); font-weight:600; letter-spacing:.03em; line-height:1; background:none; border:0; padding:0; color:var(--ink); cursor:pointer; text-align:left}
 .ablabel{font-size:3.65cqw}
 .ablabel:hover,.lt-ablabel:hover,.weapon-label:hover{text-decoration:underline dotted; text-underline-offset:3px}
@@ -183,14 +198,14 @@ a:hover{color:#dfe8f4}
 .inj:empty::before{content:"";}
 
 .invgrid{display:grid; grid-template-columns:1fr 1fr; column-gap:2.6cqw; row-gap:0; flex:none}
-.invrow{display:flex; align-items:baseline; gap:.55cqw; border-bottom:.32cqw solid var(--rule); min-height:2.95cqw; padding:.1cqw .15cqw .2cqw; min-width:0}
+.invrow{position:relative; display:flex; align-items:baseline; gap:.55cqw; border-bottom:.32cqw solid var(--rule); min-height:2.95cqw; padding:.1cqw .15cqw .2cqw; min-width:0}
 .invrow .n{font-family:var(--oswald); font-weight:600; font-size:2.55cqw; width:3.1cqw; text-align:right; flex:none; line-height:1; opacity:.9}
 .invrow .v{flex:1; min-width:0; font-size:2.45cqw; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .invrow.over .n{opacity:.35}
 .invrow.over .v{color:var(--soft)}
 
 .inkgrid{display:grid; grid-template-columns:1fr 1fr; column-gap:2.6cqw; row-gap:.7cqw; flex:none}
-.inkrow{display:flex; align-items:center; gap:.7cqw; min-width:0}
+.inkrow{position:relative; display:flex; align-items:center; gap:.7cqw; min-width:0}
 .inkrow .drop{width:3.3cqw; height:4.1cqw}
 .inkrow .n{font-family:var(--oswald); font-weight:600; font-size:2.55cqw; width:2.2cqw; flex:none; opacity:.85}
 .inkrow .v{flex:1; min-width:0; font-size:2.35cqw; border-bottom:.32cqw solid var(--rule); padding:.1cqw .2cqw .2cqw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:3.1cqw}
@@ -218,7 +233,7 @@ a:hover{color:#dfe8f4}
 .sheet[data-skin="deep"] .lt-mast::before{filter:invert(1) grayscale(1) contrast(1.2); opacity:.55}
 
 .lt-namebg{display:grid; grid-template-columns:1fr 1.15fr; gap:1.8cqw; flex:none; margin-bottom:1.5cqw}
-.lt-field{border:.55cqw solid var(--ink); display:flex; align-items:baseline; gap:1.2cqw; padding:.65cqw 1.2cqw .55cqw; min-width:0}
+.lt-field{position:relative; border:.55cqw solid var(--ink); display:flex; align-items:baseline; gap:1.2cqw; padding:.65cqw 1.2cqw .55cqw; min-width:0}
 .lt-field .k{font-family:var(--oswald); font-weight:700; font-size:2.15cqw; letter-spacing:.05em; text-transform:uppercase; line-height:1; flex:none}
 .lt-field .v{flex:1; min-width:0; font-size:1.85cqw; border-bottom:.25cqw solid var(--rule); padding:0 .2cqw .15cqw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:2.3cqw}
 
@@ -227,18 +242,18 @@ a:hover{color:#dfe8f4}
 .lt-head{display:flex; align-items:baseline; justify-content:space-between; gap:.8cqw; border:.55cqw solid var(--ink); padding:.35cqw 1cqw .25cqw; font-family:var(--oswald); font-weight:700; font-size:1.95cqw; letter-spacing:.05em; text-transform:uppercase; line-height:1.15; margin-bottom:.8cqw; white-space:nowrap}
 .lt-head .note{font-family:var(--serif); font-style:italic; font-weight:400; font-size:1.25cqw; letter-spacing:0; text-transform:none; color:var(--soft)}
 .lt-rows{display:flex; flex-direction:column; gap:.35cqw}
-.lt-row{display:flex; align-items:flex-end; gap:.9cqw; min-width:0}
+.lt-row{position:relative; display:flex; align-items:flex-end; gap:.9cqw; min-width:0}
 .lt-row .k{flex:none; font-family:var(--oswald); font-weight:600; font-size:1.85cqw; letter-spacing:.03em; line-height:1.15; white-space:nowrap}
 .lt-row .v{flex:1; min-width:0; font-size:1.72cqw; line-height:1.15; border-bottom:.28cqw solid var(--rule); padding:0 .2cqw .15cqw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:2.25cqw}
 .lt-row .hpf{flex:1; min-width:0; display:flex; flex-direction:column}
 .lt-row .hpf .mini{font-family:var(--serif); font-style:italic; font-size:1.1cqw; color:var(--soft); line-height:1; text-align:center}
 .lt-row .hpf .v{border-bottom:.28cqw solid var(--rule); font-size:1.72cqw; text-align:center; padding:.05cqw .2cqw .1cqw; line-height:1.15}
-.lt-abrow{display:grid; grid-template-columns:auto 3.9cqw 1fr; gap:.65cqw; align-items:center; margin-bottom:.42cqw}
+.lt-abrow{position:relative; display:grid; grid-template-columns:auto 3.9cqw 1fr; gap:.65cqw; align-items:center; margin-bottom:.42cqw}
 .lt-ablabel{font-size:1.85cqw}
 .lt-abox{width:3.9cqw; height:3.3cqw; border:.45cqw solid var(--ink); display:grid; place-items:center; font-size:1.55cqw; line-height:1; padding:0; overflow:hidden; white-space:nowrap}
 .lt-inj{font-size:1.32cqw; border-bottom:.24cqw solid var(--rule); padding:0 .15cqw .1cqw; line-height:1.2; min-height:1.85cqw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
 .lt-inj:empty::before{content:"";}
-.lt-inkrow{display:flex; align-items:center; gap:.6cqw; min-width:0; margin-bottom:.35cqw}
+.lt-inkrow{position:relative; display:flex; align-items:center; gap:.6cqw; min-width:0; margin-bottom:.35cqw}
 .lt-inkrow .drop{width:1.75cqw; height:2.15cqw}
 .lt-inkrow .n{font-family:var(--oswald); font-weight:600; font-size:1.45cqw; width:1.3cqw; flex:none; opacity:.85}
 .lt-inkrow .v{flex:1; min-width:0; font-size:1.32cqw; border-bottom:.24cqw solid var(--rule); padding:.05cqw .2cqw .12cqw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:1.85cqw}
@@ -246,7 +261,7 @@ a:hover{color:#dfe8f4}
 
 .lt-invwrap{flex:none; margin-bottom:1.5cqw}
 .lt-invgrid{display:grid; grid-template-columns:1fr 1fr; column-gap:2.6cqw; flex:none}
-.lt-invrow{display:flex; align-items:baseline; gap:.55cqw; border-bottom:.24cqw solid var(--rule); min-height:2.68cqw; padding:.08cqw .15cqw .14cqw; min-width:0}
+.lt-invrow{position:relative; display:flex; align-items:baseline; gap:.55cqw; border-bottom:.24cqw solid var(--rule); min-height:2.68cqw; padding:.08cqw .15cqw .14cqw; min-width:0}
 .lt-invrow .n{font-family:var(--oswald); font-weight:600; font-size:1.55cqw; width:2cqw; text-align:right; flex:none; line-height:1; opacity:.9}
 .lt-invrow .v{flex:1; min-width:0; font-size:1.5cqw; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .lt-invrow.over .n{opacity:.35}
@@ -257,15 +272,52 @@ a:hover{color:#dfe8f4}
 .sheet .lt-tbox:empty::before{content:"Faction talents, ranks, secrets learned, favours owed…"; color:var(--soft); opacity:.45; font-style:italic}
 .lt-credit{flex:none; font-family:var(--oswald); font-size:1.02cqw; letter-spacing:.05em; text-transform:uppercase; color:var(--soft); text-align:center; margin-top:.8cqw; opacity:.85; line-height:1.5}
 
+
+.sheet.bm .bar .val{padding-right:2.85cqw}
+.sheet.bm .bar .field-reset{right:1.55cqw; bottom:.35cqw}
+.row .v{padding-right:2.85cqw}
+.row > .field-reset{right:0; bottom:.15cqw}
+.hpf .v{padding-right:2.85cqw}
+.hpf .field-reset{right:0; bottom:.3cqw}
+.abcell{position:relative; display:flex; width:6.3cqw; height:5.4cqw}
+.abcell .abox{width:100%; height:100%; padding-right:1.8cqw}
+.abcell .field-reset{right:.1cqw; top:50%; transform:translateY(-50%); font-size:1.5cqw}
+.abrow .inj{padding-right:2.85cqw}
+.abrow .field-reset[data-reset^="inj."]{right:0; top:50%; transform:translateY(-50%)}
+.invrow .v{padding-right:2.85cqw}
+.invrow > .field-reset{right:0; bottom:.15cqw}
+.inkrow .v{padding-right:2.85cqw}
+.inkrow > .field-reset{right:0; bottom:.15cqw}
+.sheet .talents{padding-right:3.4cqw}
+.sheet.lt .lt-field .v{padding-right:1.75cqw}
+.lt-field .field-reset{right:1.15cqw; bottom:.35cqw}
+.lt-row .v{padding-right:1.75cqw}
+.lt-row > .field-reset{right:0; bottom:.1cqw}
+.lt-row .hpf .v{padding-right:1.75cqw}
+.lt-row .hpf .field-reset{right:0; bottom:.2cqw}
+.lt-abcell{position:relative; display:flex; width:3.9cqw; height:3.3cqw}
+.lt-abcell .lt-abox{width:100%; height:100%; padding-right:1.05cqw}
+.lt-abcell .field-reset{right:.05cqw; top:50%; transform:translateY(-50%); font-size:.85cqw}
+.lt-abrow .lt-inj{padding-right:1.75cqw}
+.lt-abrow .field-reset[data-reset^="inj."]{right:0; top:50%; transform:translateY(-50%)}
+.lt-invrow .v{padding-right:1.75cqw}
+.lt-invrow > .field-reset{right:0; bottom:.1cqw}
+.lt-inkrow .v{padding-right:1.75cqw}
+.lt-inkrow > .field-reset{right:0; bottom:.1cqw}
+.sheet .lt-tbox{padding-right:2.4cqw}
+
 @media screen and (min-width:900px){
   :root[data-sheet-pos="left"] .app{margin-left:0; margin-right:auto}
   :root[data-sheet-pos="middle"] .app{margin-left:auto; margin-right:auto}
   :root[data-sheet-pos="right"] .app{margin-left:auto; margin-right:0}
   :root[data-sheet-pos="left"] .apphead h1,
+  :root[data-sheet-pos="left"] .seedline,
   :root[data-sheet-pos="left"] .toolbar{justify-content:flex-start}
   :root[data-sheet-pos="middle"] .apphead h1,
+  :root[data-sheet-pos="middle"] .seedline,
   :root[data-sheet-pos="middle"] .toolbar{justify-content:center}
   :root[data-sheet-pos="right"] .apphead h1,
+  :root[data-sheet-pos="right"] .seedline,
   :root[data-sheet-pos="right"] .toolbar{justify-content:flex-end}
   :root[data-sheet-pos="left"] .tagline{text-align:left}
   :root[data-sheet-pos="middle"] .tagline{text-align:center}
@@ -325,6 +377,7 @@ a:hover{color:#dfe8f4}
   .ed:empty::before{content:none !important}
   .ed:focus{background:transparent !important; box-shadow:none !important}
   .edited{text-decoration:none !important}
+  .field-reset{display:none !important}
   body.printing-blank .ed{color:transparent !important; -webkit-text-fill-color:transparent !important; text-decoration:none !important}
   body.printing-blank .drop.on path{fill:transparent !important; stroke:var(--soft) !important}
   body.printing-blank toy-pages, body.printing-blank #pagesSlot, body.printing-blank [data-toybox-ink]{display:none !important}
@@ -342,17 +395,20 @@ a:hover{color:#dfe8f4}
 <toy-background id="background"></toy-background>
 <dice-tray id="dice" roll-links></dice-tray>
 <toy-drawer id="toyDrawer" panel="floating"></toy-drawer>
-<div class="app" data-solid>
-  <header class="apphead">
+<div class="app">
+  <header class="apphead" data-solid>
     <h1><span class="ink-title">Inkvein</span> <span class="subtitle">Character Toybox</span></h1>
     <p class="tagline">Unofficial character sheet for Inkvein, a MÖRK BORG megadungeon · Quickstart rules · editable sheet, ink marks and Toybox dice</p>
+    <div class="seedline" aria-label="Character seed and link">
+      <span class="seedlabel">Seed</span> <code id="seed" aria-live="polite"></code>
+      <button id="copyLink" class="btn ghost" type="button">Copy link</button>
+      <button id="resetEdits" class="btn ghost" type="button" hidden>Reset all edits</button>
+    </div>
     <div class="toolbar" role="toolbar" aria-label="Character actions">
       <button id="rollCharacter" class="btn" type="button">⚄ Roll a character</button>
       <button id="copyText" class="btn ghost" type="button">Copy as text</button>
-      <button id="copyLink" class="btn ghost" type="button">Copy link</button>
       <button id="printSheet" class="btn ghost" type="button">Print</button>
       <button id="printBlank" class="btn ghost" type="button">Print blank sheet</button>
-      <button id="resetEdits" class="btn ghost" type="button" hidden>Reset all edits</button>
       <button id="diceOpen" class="btn ghost" type="button">⚄ Dice</button>
       <button id="toysOpen" class="btn ghost" type="button">Toys</button>
     </div>
@@ -404,7 +460,7 @@ a:hover{color:#dfe8f4}
     <p class="game-notice">Inkvein is an independent production by Murkdice &amp; Space Penguin Ink, published under the MÖRK BORG Third Party License. MÖRK BORG is ©2019 Ockult Örtmästare Games and Stockholm Kartell. This project is an unofficial fan tool, not affiliated with or endorsed by Murkdice, Space Penguin Ink, Ockult Örtmästare Games or Stockholm Kartell. No art or text from the Inkvein or MÖRK BORG books is included.</p>
   </section>
 </div>
-<dialog id="printDialog" class="print-dialog" role="dialog" aria-modal="true" aria-labelledby="printDialogTitle" aria-describedby="printDialogSummary">
+<dialog id="printDialog" class="print-dialog" role="dialog" aria-modal="true" aria-labelledby="printDialogTitle" aria-describedby="printDialogSummary" data-solid>
   <div class="print-modal">
     <h2 id="printDialogTitle">Print Inkvein sheet</h2>
     <p id="printDialogSummary" class="print-summary"></p>
@@ -904,6 +960,10 @@ a:hover{color:#dfe8f4}
   function fieldValue(fields, path) {
     return typeof fields[path] === "string" ? fields[path] : "";
   }
+  function resetButton(path, label, edited) {
+    const name = escapeHtml(label || path);
+    return `<button type="button" class="field-reset" data-reset="${path}" aria-label="Reset ${name} to the rolled value" title="Reset ${name} to the rolled value"${edited ? "" : " hidden"}>↺</button>`;
+  }
   function val(fields, base, path, cls = "", opts = {}) {
     const text = fieldValue(fields, path);
     const edited = base && Object.prototype.hasOwnProperty.call(base, path) && text !== base[path];
@@ -918,7 +978,9 @@ a:hover{color:#dfe8f4}
     if (opts.label) attrs.push(`aria-label="${escapeHtml(opts.label)}"`);
     if (opts.ph) attrs.push(`data-ph="${escapeHtml(opts.ph)}"`);
     if (opts.multiline) attrs.push('data-multiline="true"');
-    return `<span ${attrs.join(" ")}>${escapeHtml(text)}</span>`;
+    const field = `<span ${attrs.join(" ")}>${escapeHtml(text)}</span>`;
+    const reset = resetButton(path, opts.label, edited);
+    return opts.wrap ? `<span class="${opts.wrap}">${field}${reset}</span>` : `${field}${reset}`;
   }
   function rollAttrs(attributes) {
     if (!attributes.roll) return { html: "", title: attributes.title, attrs: attributes };
@@ -970,10 +1032,10 @@ a:hover{color:#dfe8f4}
     }
     const on = markCount(fields);
     const abRows = ABILITIES.map(
-      (key, idx) => `<div class="abrow">${abilityButton(key, "ablabel", fields)}${val(fields, base, `ab.${key}`, "abox", { label: `${key} modifier` })}${val(fields, base, `inj.${idx}`, "inj", { label: `${key} injuries`, ph: "injuries" })}</div>`
+      (key, idx) => `<div class="abrow">${abilityButton(key, "ablabel", fields)}${val(fields, base, `ab.${key}`, "abox", { label: `${key} modifier`, wrap: "abcell" })}${val(fields, base, `inj.${idx}`, "inj", { label: `${key} injuries`, ph: "injuries" })}</div>`
     ).join("");
     const hp = `<div class="row"><span class="k">HP</span><span class="hpwrap"><span class="hpf"><span class="mini">current</span>${val(fields, base, "hpCur", "v", { label: "HP current" })}</span><span class="hpslash">/</span><span class="hpf"><span class="mini">max</span>${val(fields, base, "hpMax", "v", { label: "HP max" })}</span></span></div>`;
-    return `<div class="frame bmframe" data-layout="bookmark" data-skin="${skin}"><div class="sheet bm" id="sheet" data-layout="bookmark" data-skin="${skin}"><div class="bm-logo"><span class="mark">Inkvein</span><span class="tag">Character Sheet · unofficial</span></div><div class="bar"><span class="lbl">Name</span>${val(fields, base, "name", "val", { label: "Name", ph: "Name" })}</div><div class="bar bg"><span class="lbl">Background</span>${val(fields, base, "background", "val", { label: "Background", ph: "Background" })}</div><div class="bm-cols"><div class="panel"><div class="head">Blood &amp; Coin</div><div class="rows">` + hp + `<div class="row"><span class="k">Armour</span>${val(fields, base, "armour", "v", { label: "Armour", ph: "—" })}</div><div class="row">${weaponButton("k", fields)}${val(fields, base, "weapon", "v", { label: "Weapon", ph: "Weapon" })}</div><div class="row"><span class="k">Silver</span>${val(fields, base, "silver", "v", { label: "Silver", ph: "—" })}</div></div></div><div class="panel"><div class="head">Abilities</div>${abRows}</div></div><div class="bar slim"><span class="lbl">Inventory</span><span class="note">(8+STR slots without penalty)</span></div><div class="invgrid">${invRows}</div><div class="bar slim inkhead"><span><span class="lbl">Ink Marks</span><span class="note">(7 marks = become an Ink thrall)</span></span><span class="inkcount${on >= 7 ? " thrall" : ""}" data-mark-count="bookmark">${on}/7</span></div><div class="inkgrid">${inkRows}</div><div class="bar slim"><span class="lbl">Faction Talents</span></div>${val(fields, base, "talents", "talents", { label: "Faction talents", multiline: true, ph: "Faction talents, ranks, notes…" })}<div class="bm-credit">Unofficial fan sheet · MÖRK BORG ©2019 Ockult Örtmästare Games and Stockholm Kartell</div></div></div>`;
+    return `<div class="frame bmframe" data-layout="bookmark" data-skin="${skin}" data-solid><div class="sheet bm" id="sheet" data-layout="bookmark" data-skin="${skin}"><div class="bm-logo"><span class="mark">Inkvein</span><span class="tag">Character Sheet · unofficial</span></div><div class="bar"><span class="lbl">Name</span>${val(fields, base, "name", "val", { label: "Name", ph: "Name" })}</div><div class="bar bg"><span class="lbl">Background</span>${val(fields, base, "background", "val", { label: "Background", ph: "Background" })}</div><div class="bm-cols"><div class="panel"><div class="head">Blood &amp; Coin</div><div class="rows">` + hp + `<div class="row"><span class="k">Armour</span>${val(fields, base, "armour", "v", { label: "Armour", ph: "—" })}</div><div class="row">${weaponButton("k", fields)}${val(fields, base, "weapon", "v", { label: "Weapon", ph: "Weapon" })}</div><div class="row"><span class="k">Silver</span>${val(fields, base, "silver", "v", { label: "Silver", ph: "—" })}</div></div></div><div class="panel"><div class="head">Abilities</div>${abRows}</div></div><div class="bar slim"><span class="lbl">Inventory</span><span class="note">(8+STR slots without penalty)</span></div><div class="invgrid">${invRows}</div><div class="bar slim inkhead"><span><span class="lbl">Ink Marks</span><span class="note">(7 marks = become an Ink thrall)</span></span><span class="inkcount${on >= 7 ? " thrall" : ""}" data-mark-count="bookmark">${on}/7</span></div><div class="inkgrid">${inkRows}</div><div class="bar slim"><span class="lbl">Faction Talents</span></div><div class="talents-wrap">${val(fields, base, "talents", "talents", { label: "Faction talents", multiline: true, ph: "Faction talents, ranks, notes…" })}</div><div class="bm-credit">Unofficial fan sheet · MÖRK BORG ©2019 Ockult Örtmästare Games and Stockholm Kartell</div></div></div>`;
   }
   function letterHtml(fields, base, skin) {
     const cap = edits.capacityFor(fields);
@@ -984,12 +1046,12 @@ a:hover{color:#dfe8f4}
     }
     const on = markCount(fields);
     const abRows = ABILITIES.map(
-      (key, idx) => `<div class="lt-abrow">${abilityButton(key, "lt-ablabel", fields)}${val(fields, base, `ab.${key}`, "lt-abox", { label: `${key} modifier` })}${val(fields, base, `inj.${idx}`, "lt-inj", { label: `${key} injuries`, ph: "injuries" })}</div>`
+      (key, idx) => `<div class="lt-abrow">${abilityButton(key, "lt-ablabel", fields)}${val(fields, base, `ab.${key}`, "lt-abox", { label: `${key} modifier`, wrap: "lt-abcell" })}${val(fields, base, `inj.${idx}`, "lt-inj", { label: `${key} injuries`, ph: "injuries" })}</div>`
     ).join("");
     const inkRows = Array.from({ length: 7 }, (_, i) => inkRow("lt", i, fields, base)).join("");
     const thrall = on >= 7 ? "Ink thrall!" : "thrall at 7";
     const hp = `<div class="lt-row"><span class="k">HP</span><span class="hpwrap"><span class="hpf"><span class="mini">current</span>${val(fields, base, "hpCur", "v", { label: "HP current" })}</span><span class="hpslash">/</span><span class="hpf"><span class="mini">max</span>${val(fields, base, "hpMax", "v", { label: "HP max" })}</span></span></div>`;
-    return `<div class="frame ltframe" data-layout="letter" data-skin="${skin}"><div class="sheet lt" id="sheet" data-layout="letter" data-skin="${skin}"><div class="lt-mast"><h3>Inkvein</h3><div class="mastsub"><b>Character Sheet</b>MÖRK BORG megadungeon · unofficial</div></div><div class="lt-namebg"><div class="lt-field"><span class="k">Name</span>${val(fields, base, "name", "v", { label: "Name", ph: "Name" })}</div><div class="lt-field"><span class="k">Background</span>${val(fields, base, "background", "v", { label: "Background", ph: "Background" })}</div></div><div class="lt-grid3"><div class="lt-panel"><div class="lt-head">Blood &amp; Coin</div><div class="lt-rows">` + hp + `<div class="lt-row"><span class="k">Armour</span>${val(fields, base, "armour", "v", { label: "Armour", ph: "—" })}</div><div class="lt-row">${weaponButton("k", fields)}${val(fields, base, "weapon", "v", { label: "Weapon", ph: "Weapon" })}</div><div class="lt-row"><span class="k">Silver</span>${val(fields, base, "silver", "v", { label: "Silver", ph: "—" })}</div></div></div><div class="lt-panel"><div class="lt-head">Abilities<span class="note">Injuries →</span></div>${abRows}</div><div class="lt-panel"><div class="lt-head">Ink Marks<span class="note" data-mark-count="letter">${on}/7 · ${thrall}</span></div>${inkRows}</div></div><div class="lt-invwrap"><div class="lt-head">Inventory<span class="note">(8+STR slots without penalty)</span></div><div class="lt-invgrid">${invRows}</div></div><div class="lt-talents"><div class="lt-head">Faction Talents</div>${val(fields, base, "talents", "lt-tbox", { label: "Faction talents", multiline: true, ph: "Faction talents, ranks, secrets learned, favours owed…" })}</div><div class="lt-credit">Inkvein is an independent production by Murkdice &amp; Space Penguin Ink, published under the MÖRK BORG Third Party License. MÖRK BORG is ©2019 Ockult Örtmästare Games and Stockholm Kartell. This project is an unofficial fan tool, not affiliated with or endorsed by Murkdice, Space Penguin Ink, Ockult Örtmästare Games or Stockholm Kartell. No art or text from the Inkvein or MÖRK BORG books is included.</div></div></div>`;
+    return `<div class="frame ltframe" data-layout="letter" data-skin="${skin}" data-solid><div class="sheet lt" id="sheet" data-layout="letter" data-skin="${skin}"><div class="lt-mast"><h3>Inkvein</h3><div class="mastsub"><b>Character Sheet</b>MÖRK BORG megadungeon · unofficial</div></div><div class="lt-namebg"><div class="lt-field"><span class="k">Name</span>${val(fields, base, "name", "v", { label: "Name", ph: "Name" })}</div><div class="lt-field"><span class="k">Background</span>${val(fields, base, "background", "v", { label: "Background", ph: "Background" })}</div></div><div class="lt-grid3"><div class="lt-panel"><div class="lt-head">Blood &amp; Coin</div><div class="lt-rows">` + hp + `<div class="lt-row"><span class="k">Armour</span>${val(fields, base, "armour", "v", { label: "Armour", ph: "—" })}</div><div class="lt-row">${weaponButton("k", fields)}${val(fields, base, "weapon", "v", { label: "Weapon", ph: "Weapon" })}</div><div class="lt-row"><span class="k">Silver</span>${val(fields, base, "silver", "v", { label: "Silver", ph: "—" })}</div></div></div><div class="lt-panel"><div class="lt-head">Abilities<span class="note">Injuries →</span></div>${abRows}</div><div class="lt-panel"><div class="lt-head">Ink Marks<span class="note" data-mark-count="letter">${on}/7 · ${thrall}</span></div>${inkRows}</div></div><div class="lt-invwrap"><div class="lt-head">Inventory<span class="note">(8+STR slots without penalty)</span></div><div class="lt-invgrid">${invRows}</div></div><div class="lt-talents"><div class="lt-head">Faction Talents</div><div class="lt-tbox-wrap">${val(fields, base, "talents", "lt-tbox", { label: "Faction talents", multiline: true, ph: "Faction talents, ranks, secrets learned, favours owed…" })}</div></div><div class="lt-credit">Inkvein is an independent production by Murkdice &amp; Space Penguin Ink, published under the MÖRK BORG Third Party License. MÖRK BORG is ©2019 Ockult Örtmästare Games and Stockholm Kartell. This project is an unofficial fan tool, not affiliated with or endorsed by Murkdice, Space Penguin Ink, Ockult Örtmästare Games or Stockholm Kartell. No art or text from the Inkvein or MÖRK BORG books is included.</div></div></div>`;
   }
   function render(options, layoutArg, skinArg) {
     let fields, base = null, layout, skin;
@@ -1059,6 +1121,7 @@ a:hover{color:#dfe8f4}
     };
     const sheetHost = byId("sheetHost");
     const toastEl = byId("toast");
+    const seedEl = byId("seed");
     const resetBtn = byId("resetEdits");
     const printDialog = byId("printDialog");
     const printChoiceFriendly = byId("printChoiceFriendly");
@@ -1106,6 +1169,7 @@ a:hover{color:#dfe8f4}
     function updateShell() {
       sheetHost.dataset.layout = layout;
       sheetHost.dataset.skin = skin;
+      seedEl.textContent = seed;
       for (const button of doc.querySelectorAll("[data-layout-btn]")) {
         button.setAttribute("aria-pressed", String(button.dataset.layoutBtn === layout));
       }
@@ -1249,6 +1313,29 @@ a:hover{color:#dfe8f4}
       else editMap[path] = value;
       resetBtn.hidden = Object.keys(editMap).length === 0;
     }
+    function fieldNodes(path) {
+      return [...sheetHost.querySelectorAll("[data-path]")].filter((node) => node.dataset.path === path);
+    }
+    function resetNodes(path) {
+      return [...sheetHost.querySelectorAll("[data-reset]")].filter((node) => node.dataset.reset === path);
+    }
+    function updateFieldState(path, edited) {
+      for (const field of fieldNodes(path)) field.classList.toggle("edited", edited);
+      for (const button of resetNodes(path)) button.hidden = !edited;
+    }
+    function resetField(path) {
+      if (!Object.prototype.hasOwnProperty.call(base, path)) return false;
+      editMap = edits.reset(editMap, path);
+      fields[path] = base[path];
+      for (const field2 of fieldNodes(path)) field2.textContent = base[path];
+      updateFieldState(path, false);
+      resetBtn.hidden = Object.keys(editMap).length === 0;
+      win.history.replaceState(null, "", win.location.pathname + currentQuery());
+      if (path === "ab.STR") updateCapacity();
+      const field = fieldNodes(path)[0];
+      if (field && typeof field.focus === "function") field.focus({ preventScroll: true });
+      return true;
+    }
     async function copyText(text) {
       try {
         if (win.navigator && win.navigator.clipboard && typeof win.navigator.clipboard.writeText === "function") {
@@ -1282,7 +1369,7 @@ a:hover{color:#dfe8f4}
       const value = target.textContent;
       fields[path] = value;
       setEdit(path, value);
-      target.classList.toggle("edited", value !== base[path]);
+      updateFieldState(path, value !== base[path]);
       if (path === "ab.STR") updateCapacity();
     });
     sheetHost.addEventListener("keydown", (event) => {
@@ -1294,6 +1381,11 @@ a:hover{color:#dfe8f4}
       }
     });
     sheetHost.addEventListener("click", (event) => {
+      const reset = event.target.closest?.("[data-reset]");
+      if (reset && sheetHost.contains(reset)) {
+        resetField(reset.dataset.reset);
+        return;
+      }
       const drop = event.target.closest?.("[data-mark]");
       if (!drop || !sheetHost.contains(drop)) return;
       const path = `marks.${drop.dataset.mark}`;
