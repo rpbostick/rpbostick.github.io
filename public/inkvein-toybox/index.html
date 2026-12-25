@@ -268,6 +268,17 @@ a:hover{color:#dfe8f4}
 .lt-invrow.over .v{color:var(--soft)}
 
 .lt-talents{flex:1; min-height:13cqw; display:flex; flex-direction:column}
+.lt-talentrow{display:flex; align-items:stretch; gap:1.4cqw; flex:1; min-height:0}
+
+.portrait-box{position:relative; flex:none; align-self:flex-start; display:block; padding:.55cqw; background:var(--ink); clip-path:polygon(var(--notch) 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, var(--notch) 100%, 0 calc(100% - var(--notch)), 0 var(--notch))}
+.portrait-frame{position:relative; width:100%; height:100%; overflow:hidden; background:var(--plate); clip-path:polygon(var(--notch-inner) 0, calc(100% - var(--notch-inner)) 0, 100% var(--notch-inner), 100% calc(100% - var(--notch-inner)), calc(100% - var(--notch-inner)) 100%, var(--notch-inner) 100%, 0 calc(100% - var(--notch-inner)), 0 var(--notch-inner))}
+.sheet.lt .portrait-box{width:16cqw; aspect-ratio:3/4; --notch:1.92cqw; --notch-inner:1.788cqw}
+.portrait-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.portrait-img:not([src]){visibility:hidden}
+.portrait-hint{position:absolute; inset:0; display:grid; place-items:center; padding:1cqw; text-align:center; font-family:var(--oswald); font-size:1.3cqw; line-height:1.35; letter-spacing:.04em; color:var(--soft); opacity:0; transition:opacity .15s; pointer-events:none}
+.portrait-box:not(.has-portrait):hover .portrait-hint, .portrait-box:not(.has-portrait):focus-within .portrait-hint{opacity:.85}
+.portrait-hit{position:absolute; inset:0; width:100%; height:100%; padding:0; margin:0; border:0; background:transparent; cursor:pointer; color:transparent; font:inherit}
+.portrait-hit:focus-visible{outline:none; box-shadow:inset 0 0 0 2px var(--accent)}
 .sheet .lt-tbox{display:block; flex:1; border:.55cqw solid var(--rule); padding:1cqw 1.4cqw; font-size:1.55cqw; line-height:2.65cqw; white-space:pre-wrap; overflow:auto; background:repeating-linear-gradient(to bottom, transparent 0, transparent calc(2.65cqw - .22cqw), var(--rule) calc(2.65cqw - .22cqw), var(--rule) 2.65cqw); background-clip:content-box; background-origin:content-box}
 .sheet .lt-tbox:empty::before{content:"Faction talents, ranks, secrets learned, favours owed…"; color:var(--soft); opacity:.45; font-style:italic}
 .lt-credit{flex:none; font-family:var(--oswald); font-size:1.02cqw; letter-spacing:.05em; text-transform:uppercase; color:var(--soft); text-align:center; margin-top:.8cqw; opacity:.85; line-height:1.5}
@@ -378,6 +389,9 @@ a:hover{color:#dfe8f4}
   .ed:focus{background:transparent !important; box-shadow:none !important}
   .edited{text-decoration:none !important}
   .field-reset{display:none !important}
+  .portrait-hint, .portrait-hit{display:none !important}
+  .portrait-hit{pointer-events:none}
+  body.printing-blank .portrait-img, body.printing-blank .portrait-hit, body.printing-blank .portrait-hint{display:none !important; visibility:hidden !important}
   body.printing-blank .ed{color:transparent !important; -webkit-text-fill-color:transparent !important; text-decoration:none !important}
   body.printing-blank .drop.on path{fill:transparent !important; stroke:var(--soft) !important}
   body.printing-blank toy-pages, body.printing-blank #pagesSlot, body.printing-blank [data-toybox-ink]{display:none !important}
@@ -1004,6 +1018,9 @@ a:hover{color:#dfe8f4}
     const on = fieldValue(fields, `marks.${index}`) === edits.MARKED;
     return `<button type="button" class="drop${on ? " on" : ""}" data-mark="${index}" aria-pressed="${on}" aria-label="Ink mark ${index + 1}" title="Ink mark ${index + 1}">${DROP_SVG}</button>`;
   }
+  function portraitHtml() {
+    return `<div class="portrait-box" data-portrait><div class="portrait-frame"><img class="portrait-img" alt="Character portrait"><span class="portrait-hint" aria-hidden="true">Click to add a portrait</span><button type="button" class="portrait-hit" aria-label="Add character portrait" title="Click to add a portrait"></button></div></div>`;
+  }
   function markCount(fields) {
     let on = 0;
     for (let i = 0; i < 7; i++) if (fieldValue(fields, `marks.${i}`) === edits.MARKED) on++;
@@ -1051,7 +1068,7 @@ a:hover{color:#dfe8f4}
     const inkRows = Array.from({ length: 7 }, (_, i) => inkRow("lt", i, fields, base)).join("");
     const thrall = on >= 7 ? "Ink thrall!" : "thrall at 7";
     const hp = `<div class="lt-row"><span class="k">HP</span><span class="hpwrap"><span class="hpf"><span class="mini">current</span>${val(fields, base, "hpCur", "v", { label: "HP current" })}</span><span class="hpslash">/</span><span class="hpf"><span class="mini">max</span>${val(fields, base, "hpMax", "v", { label: "HP max" })}</span></span></div>`;
-    return `<div class="frame ltframe" data-layout="letter" data-skin="${skin}" data-solid><div class="sheet lt" id="sheet" data-layout="letter" data-skin="${skin}"><div class="lt-mast"><h3>Inkvein</h3><div class="mastsub"><b>Character Sheet</b>MÖRK BORG megadungeon · unofficial</div></div><div class="lt-namebg"><div class="lt-field"><span class="k">Name</span>${val(fields, base, "name", "v", { label: "Name", ph: "Name" })}</div><div class="lt-field"><span class="k">Background</span>${val(fields, base, "background", "v", { label: "Background", ph: "Background" })}</div></div><div class="lt-grid3"><div class="lt-panel"><div class="lt-head">Blood &amp; Coin</div><div class="lt-rows">` + hp + `<div class="lt-row"><span class="k">Armour</span>${val(fields, base, "armour", "v", { label: "Armour", ph: "—" })}</div><div class="lt-row">${weaponButton("k", fields)}${val(fields, base, "weapon", "v", { label: "Weapon", ph: "Weapon" })}</div><div class="lt-row"><span class="k">Silver</span>${val(fields, base, "silver", "v", { label: "Silver", ph: "—" })}</div></div></div><div class="lt-panel"><div class="lt-head">Abilities<span class="note">Injuries →</span></div>${abRows}</div><div class="lt-panel"><div class="lt-head">Ink Marks<span class="note" data-mark-count="letter">${on}/7 · ${thrall}</span></div>${inkRows}</div></div><div class="lt-invwrap"><div class="lt-head">Inventory<span class="note">(8+STR slots without penalty)</span></div><div class="lt-invgrid">${invRows}</div></div><div class="lt-talents"><div class="lt-head">Faction Talents</div><div class="lt-tbox-wrap">${val(fields, base, "talents", "lt-tbox", { label: "Faction talents", multiline: true, ph: "Faction talents, ranks, secrets learned, favours owed…" })}</div></div><div class="lt-credit">Inkvein is an independent production by Murkdice &amp; Space Penguin Ink, published under the MÖRK BORG Third Party License. MÖRK BORG is ©2019 Ockult Örtmästare Games and Stockholm Kartell. This project is an unofficial fan tool, not affiliated with or endorsed by Murkdice, Space Penguin Ink, Ockult Örtmästare Games or Stockholm Kartell. No art or text from the Inkvein or MÖRK BORG books is included.</div></div></div>`;
+    return `<div class="frame ltframe" data-layout="letter" data-skin="${skin}" data-solid><div class="sheet lt" id="sheet" data-layout="letter" data-skin="${skin}"><div class="lt-mast"><h3>Inkvein</h3><div class="mastsub"><b>Character Sheet</b>MÖRK BORG megadungeon · unofficial</div></div><div class="lt-namebg"><div class="lt-field"><span class="k">Name</span>${val(fields, base, "name", "v", { label: "Name", ph: "Name" })}</div><div class="lt-field"><span class="k">Background</span>${val(fields, base, "background", "v", { label: "Background", ph: "Background" })}</div></div><div class="lt-grid3"><div class="lt-panel"><div class="lt-head">Blood &amp; Coin</div><div class="lt-rows">` + hp + `<div class="lt-row"><span class="k">Armour</span>${val(fields, base, "armour", "v", { label: "Armour", ph: "—" })}</div><div class="lt-row">${weaponButton("k", fields)}${val(fields, base, "weapon", "v", { label: "Weapon", ph: "Weapon" })}</div><div class="lt-row"><span class="k">Silver</span>${val(fields, base, "silver", "v", { label: "Silver", ph: "—" })}</div></div></div><div class="lt-panel"><div class="lt-head">Abilities<span class="note">Injuries →</span></div>${abRows}</div><div class="lt-panel"><div class="lt-head">Ink Marks<span class="note" data-mark-count="letter">${on}/7 · ${thrall}</span></div>${inkRows}</div></div><div class="lt-invwrap"><div class="lt-head">Inventory<span class="note">(8+STR slots without penalty)</span></div><div class="lt-invgrid">${invRows}</div></div><div class="lt-talents"><div class="lt-head">Faction Talents</div><div class="lt-talentrow"><div class="lt-tbox-wrap">${val(fields, base, "talents", "lt-tbox", { label: "Faction talents", multiline: true, ph: "Faction talents, ranks, secrets learned, favours owed…" })}</div>${portraitHtml()}</div></div><div class="lt-credit">Inkvein is an independent production by Murkdice &amp; Space Penguin Ink, published under the MÖRK BORG Third Party License. MÖRK BORG is ©2019 Ockult Örtmästare Games and Stockholm Kartell. This project is an unofficial fan tool, not affiliated with or endorsed by Murkdice, Space Penguin Ink, Ockult Örtmästare Games or Stockholm Kartell. No art or text from the Inkvein or MÖRK BORG books is included.</div></div></div>`;
   }
   function render(options, layoutArg, skinArg) {
     let fields, base = null, layout, skin;
@@ -13731,312 +13748,500 @@ void main() {
 })();</script>
 <script>/*! Inkvein Character Toybox sheet-toys bundle (MIT). */
 var ChargenSheetToys = (() => {
-  var R = (e, r) => () => {
+  var H = Object.defineProperty;
+  var Ht = Object.getOwnPropertyDescriptor;
+  var Gt = Object.getOwnPropertyNames;
+  var Vt = Object.prototype.hasOwnProperty;
+  var Ut = (t, e, o) => () => {
+    if (o) throw o[0];
     try {
-      return r || e((r = { exports: {} }).exports, r), r.exports;
-    } catch (l) {
-      throw r = 0, l;
+      return t && (e = t(t = 0)), e;
+    } catch (a) {
+      throw o = [a], a;
     }
   };
-  var U = R((_, I) => {
-    (function(e, r) {
-      typeof I == "object" && I.exports ? I.exports = r() : e.InkveinRollLinks = r();
-    })(typeof self < "u" ? self : _, function() {
-      let e = /[\u2212\u2013\u2014]/g, r = /^\s*([+-]?)\s*(\d+)\s*$/, l = /(\d*)\s*d\s*(\d+)(?:\s*([+-])\s*(\d+))?/i;
-      function a(s) {
-        return String(s ?? "").replace(e, "-");
-      }
-      function d(s) {
-        let h = r.exec(a(s));
-        if (!h) return null;
-        let m = Number(h[2]);
-        return h[1] === "-" ? -m : m;
-      }
-      function i(s) {
-        return s === 0 ? "" : s > 0 ? `+${s}` : `${s}`;
-      }
-      function u(s, h) {
-        let m = d(h);
-        if (m === null) throw new Error(`${s} holds ${JSON.stringify(h ?? "")}, not a number to add to 1d20`);
-        return { notation: `1d20${i(m)}`, label: s, bands: null };
-      }
-      function v(s) {
-        let h = l.exec(a(s));
-        if (!h) throw new Error(`The weapon text ${JSON.stringify(s ?? "")} has no dice to roll`);
-        let [, m, y, j, f] = h;
-        return { notation: `${m || ""}d${y}${f ? `${j}${Number(f)}` : ""}`, label: "Weapon", bands: null };
-      }
-      function N(s, h) {
+  var P = (t, e) => () => {
+    try {
+      return e || t((e = { exports: {} }).exports, e), e.exports;
+    } catch (o) {
+      throw e = 0, o;
+    }
+  }, Yt = (t, e) => {
+    for (var o in e) H(t, o, { get: e[o], enumerable: true });
+  }, Xt = (t, e, o, a) => {
+    if (e && typeof e == "object" || typeof e == "function") for (let c of Gt(e)) !Vt.call(t, c) && c !== o && H(t, c, { get: () => e[c], enumerable: !(a = Ht(e, c)) || a.enumerable });
+    return t;
+  };
+  var Qt = (t) => Xt(H({}, "__esModule", { value: true }), t);
+  var ut = {};
+  Yt(ut, { clear: () => ie, createStore: () => lt, del: () => oe, delMany: () => ae, entries: () => le, get: () => Zt, getMany: () => re, keys: () => se, promisifyRequest: () => y, set: () => te, setMany: () => ee, update: () => ne, values: () => ce });
+  function y(t) {
+    return new Promise((e, o) => {
+      t.oncomplete = t.onsuccess = () => e(t.result), t.onabort = t.onerror = () => o(t.error);
+    });
+  }
+  function lt(t, e) {
+    let o, a = () => {
+      if (o) return o;
+      let c = indexedDB.open(t);
+      return c.onupgradeneeded = () => c.result.createObjectStore(e), o = y(c), o.then((d) => {
+        d.onclose = () => o = void 0;
+      }, () => {
+        o = void 0;
+      }), o;
+    };
+    return (c, d) => a().then((s) => d(s.transaction(e, c).objectStore(e)));
+  }
+  function S() {
+    return G || (G = lt("keyval-store", "keyval")), G;
+  }
+  function Zt(t, e = S()) {
+    return e("readonly", (o) => y(o.get(t)));
+  }
+  function te(t, e, o = S()) {
+    return o("readwrite", (a) => (a.put(e, t), y(a.transaction)));
+  }
+  function ee(t, e = S()) {
+    return e("readwrite", (o) => (t.forEach((a) => o.put(a[1], a[0])), y(o.transaction)));
+  }
+  function re(t, e = S()) {
+    return e("readonly", (o) => Promise.all(t.map((a) => y(o.get(a)))));
+  }
+  function ne(t, e, o = S()) {
+    return o("readwrite", (a) => new Promise((c, d) => {
+      let s = a.get(t);
+      s.onsuccess = function() {
         try {
-          let m = u(s, h);
-          return { roll: m.notation, label: m.label, bands: null, title: `Roll ${m.notation} for ${s}` };
+          a.put(e(s.result), t), c(y(a.transaction));
+        } catch (p) {
+          d(p);
+        }
+      }, s.onerror = () => d(s.error);
+    }));
+  }
+  function oe(t, e = S()) {
+    return e("readwrite", (o) => (o.delete(t), y(o.transaction)));
+  }
+  function ae(t, e = S()) {
+    return e("readwrite", (o) => (t.forEach((a) => o.delete(a)), y(o.transaction)));
+  }
+  function ie(t = S()) {
+    return t("readwrite", (e) => (e.clear(), y(e.transaction)));
+  }
+  function V(t, e) {
+    return t.openCursor().onsuccess = function() {
+      this.result && (e(this.result), this.result.continue());
+    }, y(t.transaction);
+  }
+  function se(t = S()) {
+    return t("readonly", (e) => {
+      if (e.getAllKeys) return y(e.getAllKeys());
+      let o = [];
+      return V(e, (a) => o.push(a.key)).then(() => o);
+    });
+  }
+  function ce(t = S()) {
+    return t("readonly", (e) => {
+      if (e.getAll) return y(e.getAll());
+      let o = [];
+      return V(e, (a) => o.push(a.value)).then(() => o);
+    });
+  }
+  function le(t = S()) {
+    return t("readonly", (e) => {
+      if (e.getAll && e.getAllKeys) return Promise.all([y(e.getAllKeys()), y(e.getAll())]).then(([a, c]) => a.map((d, s) => [d, c[s]]));
+      let o = [];
+      return V(e, (a) => o.push([a.key, a.value])).then(() => o);
+    });
+  }
+  var G, ft = Ut(() => {
+  });
+  var dt = P((ht, D) => {
+    (function(t, e) {
+      typeof D == "object" && D.exports ? D.exports = e() : t.InkveinRollLinks = e();
+    })(typeof self < "u" ? self : ht, function() {
+      let t = /[\u2212\u2013\u2014]/g, e = /^\s*([+-]?)\s*(\d+)\s*$/, o = /(\d*)\s*d\s*(\d+)(?:\s*([+-])\s*(\d+))?/i;
+      function a(u) {
+        return String(u ?? "").replace(t, "-");
+      }
+      function c(u) {
+        let f = e.exec(a(u));
+        if (!f) return null;
+        let g = Number(f[2]);
+        return f[1] === "-" ? -g : g;
+      }
+      function d(u) {
+        return u === 0 ? "" : u > 0 ? `+${u}` : `${u}`;
+      }
+      function s(u, f) {
+        let g = c(f);
+        if (g === null) throw new Error(`${u} holds ${JSON.stringify(f ?? "")}, not a number to add to 1d20`);
+        return { notation: `1d20${d(g)}`, label: u, bands: null };
+      }
+      function p(u) {
+        let f = o.exec(a(u));
+        if (!f) throw new Error(`The weapon text ${JSON.stringify(u ?? "")} has no dice to roll`);
+        let [, g, W, b, L] = f;
+        return { notation: `${g || ""}d${W}${L ? `${b}${Number(L)}` : ""}`, label: "Weapon", bands: null };
+      }
+      function x(u, f) {
+        try {
+          let g = s(u, f);
+          return { roll: g.notation, label: g.label, bands: null, title: `Roll ${g.notation} for ${u}` };
         } catch {
-          return { roll: null, label: null, bands: null, title: `Roll ${s} (the modifier field holds ${JSON.stringify(h ?? "")}, not a number to add to 1d20)` };
+          return { roll: null, label: null, bands: null, title: `Roll ${u} (the modifier field holds ${JSON.stringify(f ?? "")}, not a number to add to 1d20)` };
         }
       }
-      function $(s) {
+      function C(u) {
         try {
-          let h = v(s);
-          return { roll: h.notation, label: h.label, bands: null, title: `Roll ${h.notation} for weapon damage` };
+          let f = p(u);
+          return { roll: f.notation, label: f.label, bands: null, title: `Roll ${f.notation} for weapon damage` };
         } catch {
-          return { roll: null, label: null, bands: null, title: `Roll weapon damage (the WEAPON field holds ${JSON.stringify(s ?? "")}, with no dice to roll)` };
+          return { roll: null, label: null, bands: null, title: `Roll weapon damage (the WEAPON field holds ${JSON.stringify(u ?? "")}, with no dice to roll)` };
         }
       }
-      return { parseModifier: d, abilityRoll: u, weaponRoll: v, attributesForAbility: N, attributesForWeapon: $, normalize: a, DAMAGE: l };
+      return { parseModifier: c, abilityRoll: s, weaponRoll: p, attributesForAbility: x, attributesForWeapon: C, normalize: a, DAMAGE: o };
     });
   });
-  var te = R((je, ee) => {
-    var P = "toybox-file", L = { ink: "draw-layer", pages: "toy-pages" };
-    function M(e) {
-      let l = new URLSearchParams(e).get("seed");
-      return l ? new URLSearchParams({ seed: l }).toString() : null;
+  var mt = P((Ce, pt) => {
+    function ue(t) {
+      if (!t || typeof t.querySelector != "function") throw new Error("portraitBox needs a document or element to search");
+      return t.querySelector("[data-portrait]") ?? null;
     }
-    function be(e) {
-      if (typeof e != "string" || !e) throw new Error("the toys need a character key");
-      return { ink: `sheet-ink?${e}`, pages: `pages?${e}` };
+    function fe(t, e) {
+      if (!t) return 0;
+      if (typeof e != "number" || !Number.isFinite(e) || !(e > 0)) throw new Error("the portrait box has no width on the page");
+      return Number((e * 0.12).toFixed(2));
     }
-    var Y = (e, r) => `${L[e]}#${r}`;
-    function g(e, r) {
-      throw new Error(`character file: ${e} ${r}`);
-    }
-    function X(e) {
-      e !== null && ((!e || typeof e != "object") && g("portrait", "must be an object or null"), (typeof e.src != "string" || !e.src.startsWith("data:image/")) && g("portrait.src", "must be an image data URL"), Array.isArray(e.images) || g("portrait.images", "must be a list of pictures"), Array.isArray(e.strokes) || g("portrait.strokes", "must be a list of strokes"));
-    }
-    function Q({ query: e, portrait: r }) {
-      return (typeof e != "string" || !M(e)) && g("character.query", "must be a link naming a character"), X(r), { character: { query: e }, portrait: r };
-    }
-    function Z(e) {
-      (!e?.character || typeof e.character.query != "string") && g("character.query", "is missing: a Toybox file saved without the character"), M(e.character.query) || g("character.query", "names no character");
-      let r = e.portrait ?? null;
-      return X(r), { query: e.character.query, portrait: r };
-    }
-    function ge(e) {
-      let r;
-      try {
-        r = JSON.parse(e);
-      } catch (d) {
-        throw new Error(`not a character file: ${d.message}`);
-      }
-      if (!r || r.format !== P) throw new Error(`not a character file: format is ${JSON.stringify(r?.format)}, expected "${P}"`);
-      if (r.version !== 1) throw new Error(`character file version ${JSON.stringify(r.version)} is not supported; this page reads version 1`);
-      "extra" in r && (!r.extra || typeof r.extra != "object" || Array.isArray(r.extra)) && g("extra", "must be an object");
-      let { query: l, portrait: a } = Z(r.extra ?? { character: r.character, portrait: r.portrait });
-      return (!r.elements || typeof r.elements != "object" || Array.isArray(r.elements)) && g("elements", "must be an object"), { query: l, elements: r.elements, portrait: a, page: r.page };
-    }
-    function ve({ page: e, elements: r, query: l, portrait: a }) {
-      return JSON.stringify({ format: P, version: 1, page: e, elements: r, extra: Q({ query: l, portrait: a }) });
-    }
-    function we(e, r) {
-      let l = {}, a = { ink: 0, pages: 0 };
-      for (let [d, i] of Object.entries(e)) {
-        let u = Object.keys(L).find((v) => d.startsWith(`${L[v]}#`));
-        u && ++a[u] > 1 && g("elements", `has more than one ${L[u]}`), l[u ? Y(u, r[u]) : d] = i;
-      }
-      return l;
-    }
-    function $e(e) {
-      return `${(e ?? "").replace(/[^\p{L}\p{N} _-]+/gu, "").trim().replace(/\s+/g, "-") || "character"}.json`;
-    }
-    ee.exports = { FORMAT: P, VERSION: 1, characterKey: M, elementIds: be, elementKey: Y, saveExtra: Q, readExtra: Z, fromFile: ge, openText: ve, retarget: we, fileName: $e };
+    pt.exports = { portraitBox: ue, notchPixels: fe, NOTCH_RATIO: 0.12 };
   });
-  var se = R((Ce, ae) => {
-    var A = { w: 440, h: 520 }, x = 16, ne = 16, Se = { x: "number", y: "number", w: "number", h: "number", open: "boolean", minimized: "boolean" };
-    function Ee(e, r) {
-      if (!r) throw new Error("the toy drawer needs an id for its window's place");
-      return `toybox.toy-drawer.window.${e}#${r}`;
+  var At = P((Le, wt) => {
+    var J = "toybox-file", j = { ink: "draw-layer", pages: "toy-pages" };
+    function U(t) {
+      let o = new URLSearchParams(t).get("seed");
+      return o ? new URLSearchParams({ seed: o }).toString() : null;
     }
-    function T(e, r) {
-      if (e !== "left" && e !== "right") throw new Error(`unknown side ${JSON.stringify(e)}`);
-      let l = Math.max(0, r.height - A.h - x);
-      return { x: e === "left" ? x : Math.max(x, r.width - x - A.w - ne - A.w), y: l, w: A.w, h: A.h };
+    function he(t) {
+      if (typeof t != "string" || !t) throw new Error("the toys need a character key");
+      return { ink: `sheet-ink?${t}`, pages: `pages?${t}` };
     }
-    function oe(e) {
-      if (e === null) return null;
-      let r;
+    var yt = (t, e) => `${j[t]}#${e}`;
+    function v(t, e) {
+      throw new Error(`character file: ${t} ${e}`);
+    }
+    function Y(t) {
+      t !== null && ((!t || typeof t != "object") && v("portrait", "must be an object or null"), (typeof t.src != "string" || !t.src.startsWith("data:image/")) && v("portrait.src", "must be an image data URL"), Array.isArray(t.images) || v("portrait.images", "must be a list of pictures"), Array.isArray(t.strokes) || v("portrait.strokes", "must be a list of strokes"));
+    }
+    function gt({ query: t, portrait: e }) {
+      return (typeof t != "string" || !U(t)) && v("character.query", "must be a link naming a character"), Y(e), { character: { query: t }, portrait: e };
+    }
+    function bt(t) {
+      (!t?.character || typeof t.character.query != "string") && v("character.query", "is missing: a Toybox file saved without the character"), U(t.character.query) || v("character.query", "names no character");
+      let e = t.portrait ?? null;
+      return Y(e), { query: t.character.query, portrait: e };
+    }
+    function de(t) {
+      let e;
       try {
-        r = JSON.parse(e);
+        e = JSON.parse(t);
+      } catch (c) {
+        throw new Error(`not a character file: ${c.message}`);
+      }
+      if (!e || e.format !== J) throw new Error(`not a character file: format is ${JSON.stringify(e?.format)}, expected "${J}"`);
+      if (e.version !== 1) throw new Error(`character file version ${JSON.stringify(e.version)} is not supported; this page reads version 1`);
+      "extra" in e && (!e.extra || typeof e.extra != "object" || Array.isArray(e.extra)) && v("extra", "must be an object");
+      let { query: o, portrait: a } = bt(e.extra ?? { character: e.character, portrait: e.portrait });
+      return (!e.elements || typeof e.elements != "object" || Array.isArray(e.elements)) && v("elements", "must be an object"), { query: o, elements: e.elements, portrait: a, page: e.page };
+    }
+    function pe({ page: t, elements: e, query: o, portrait: a }) {
+      return JSON.stringify({ format: J, version: 1, page: t, elements: e, extra: gt({ query: o, portrait: a }) });
+    }
+    function me(t, e) {
+      let o = {}, a = { ink: 0, pages: 0 };
+      for (let [c, d] of Object.entries(t)) {
+        let s = Object.keys(j).find((p) => c.startsWith(`${j[p]}#`));
+        s && ++a[s] > 1 && v("elements", `has more than one ${j[s]}`), o[s ? yt(s, e[s]) : c] = d;
+      }
+      return o;
+    }
+    function ye(t) {
+      return `${(t ?? "").replace(/[^\p{L}\p{N} _-]+/gu, "").trim().replace(/\s+/g, "-") || "character"}.json`;
+    }
+    wt.exports = { FORMAT: J, VERSION: 1, characterKey: U, elementIds: he, elementKey: yt, checkPortrait: Y, saveExtra: gt, readExtra: bt, fromFile: de, openText: pe, retarget: me, fileName: ye };
+  });
+  var kt = P((Te, $t) => {
+    var N = { w: 440, h: 520 }, I = 16, St = 16, ge = { x: "number", y: "number", w: "number", h: "number", open: "boolean", minimized: "boolean" };
+    function be(t, e) {
+      if (!e) throw new Error("the toy drawer needs an id for its window's place");
+      return `toybox.toy-drawer.window.${t}#${e}`;
+    }
+    function X(t, e) {
+      if (t !== "left" && t !== "right") throw new Error(`unknown side ${JSON.stringify(t)}`);
+      let o = Math.max(0, e.height - N.h - I);
+      return { x: t === "left" ? I : Math.max(I, e.width - I - N.w - St - N.w), y: o, w: N.w, h: N.h };
+    }
+    function vt(t) {
+      if (t === null) return null;
+      let e;
+      try {
+        e = JSON.parse(t);
       } catch {
         return null;
       }
-      return !r || typeof r != "object" ? null : Object.entries(Se).every(([a, d]) => typeof r[a] === d && (d !== "number" || Number.isFinite(r[a]))) ? r : null;
+      return !e || typeof e != "object" ? null : Object.entries(ge).every(([a, c]) => typeof e[a] === c && (c !== "number" || Number.isFinite(e[a]))) ? e : null;
     }
-    var re = (e, r) => e.x === r.x && e.y === r.y && e.w === r.w && e.h === r.h;
-    function Ae(e, r, l) {
-      let a = oe(e), d = T(r, l);
-      if (a === null) return { ...d, open: false, minimized: false };
-      if (re(a, d)) return null;
-      let i = T(r === "left" ? "right" : "left", l);
-      return re(a, i) ? { ...d, open: a.open, minimized: a.minimized } : null;
+    var Et = (t, e) => t.x === e.x && t.y === e.y && t.w === e.w && t.h === e.h;
+    function we(t, e, o) {
+      let a = vt(t), c = X(e, o);
+      if (a === null) return { ...c, open: false, minimized: false };
+      if (Et(a, c)) return null;
+      let d = X(e === "left" ? "right" : "left", o);
+      return Et(a, d) ? { ...c, open: a.open, minimized: a.minimized } : null;
     }
-    ae.exports = { storageKey: Ee, defaultPlace: T, parsePlace: oe, placeFor: Ae, WINDOW: A, MARGIN: x, TOY_GAP: ne };
+    $t.exports = { storageKey: be, defaultPlace: X, parsePlace: vt, placeFor: we, WINDOW: N, MARGIN: I, TOY_GAP: St };
   });
-  var Le = R((De, fe) => {
-    var le = U(), { characterKey: Oe, elementIds: ie, elementKey: xe, saveExtra: Ne, fromFile: ke, openText: Fe, retarget: qe, fileName: Re } = te(), ce = se(), ue = "dice-tray, toy-background, draw-layer, toy-pages, toy-drawer";
-    function Ie({ window: e, Toybox: r, openLink: l, sheetPosition: a, UI: d }) {
-      let i = e.document, u = (t) => {
-        let n = i.getElementById(t);
-        if (!n) throw new Error(`the page has no #${t} for the toys`);
+  var Pe = P((Me, Lt) => {
+    var K = (ft(), Qt(ut)), Ot = dt(), { portraitBox: xt, notchPixels: Ae } = mt(), { characterKey: Ee, elementIds: Rt, elementKey: Se, checkPortrait: ve, saveExtra: $e, readExtra: ke, fromFile: Oe, openText: xe, retarget: Re, fileName: Ne } = At(), Nt = kt(), qt = "dice-tray, toy-background, draw-layer, toy-pages, toy-drawer", Ft = "inkvein-toybox-portraits", Pt = "portraits";
+    function It() {
+      let t = K.createStore(Ft, Pt);
+      return { get: (e) => K.get(e, t), set: (e, o) => K.set(e, o, t), del: (e) => K.del(e, t) };
+    }
+    function Ct(t) {
+      return t == null ? null : (ve(t), { src: t.src, images: t.images, strokes: t.strokes });
+    }
+    function qe(t) {
+      return t === null || t && typeof t == "object" && t.src == null && Array.isArray(t.images) && t.images.length === 0 && Array.isArray(t.strokes) && t.strokes.length === 0 ? null : Ct(t);
+    }
+    function Fe({ window: t, Toybox: e, openLink: o, sheetPosition: a, UI: c, portraitStore: d = It() }) {
+      let s = t.document, p = (r) => {
+        let n = s.getElementById(r);
+        if (!n) throw new Error(`the page has no #${r} for the toys`);
         return n;
       };
-      for (let t of ["saveFile", "openFile", "onSaveFile", "onOpenFile"]) if (typeof r?.[t] != "function") throw new Error(`the toys need Toybox.${t}`);
-      let v = u("page"), N = u("dice"), $ = u("toyDrawer"), s = u("sheetHost"), h = "#sheetHost .frame", m = u("toast"), y = (t) => {
-        m.textContent = t;
-      }, j = () => {
-        let t = i.getElementById("sheet");
-        if (!t) throw new Error("the page has no #sheet");
-        return t;
-      }, f = null, p = null, S = null, k = Promise.resolve(), w = null, C = null, O = null;
-      function J(t, n) {
-        let o = t?.shadowRoot?.querySelector("svg");
-        if (!o) return;
-        let c = n.getBoundingClientRect();
-        c.width > 0 && c.height > 0 && o.setAttribute("viewBox", `0 0 1000 ${(1e3 * c.height / c.width).toFixed(2)}`);
+      for (let r of ["saveFile", "openFile", "onSaveFile", "onOpenFile", "editImage"]) if (typeof e?.[r] != "function") throw new Error(`the toys need Toybox.${r}`);
+      let x = p("page"), C = p("dice"), u = p("toyDrawer"), f = p("sheetHost"), g = "#sheetHost .frame", W = p("toast"), b = (r) => {
+        W.textContent = r;
+      }, L = () => {
+        let r = s.getElementById("sheet");
+        if (!r) throw new Error("the page has no #sheet");
+        return r;
+      }, h = null, m = null, A = null, q = Promise.resolve(), E = null, _ = 0, $ = null, z = null, F = null;
+      function Q(r, n) {
+        let i = r?.shadowRoot?.querySelector("svg");
+        if (!i) return;
+        let l = n.getBoundingClientRect();
+        l.width > 0 && l.height > 0 && i.setAttribute("viewBox", `0 0 1000 ${(1e3 * l.height / l.width).toFixed(2)}`);
       }
-      function W() {
-        if (!f) return;
-        let t = s.querySelector(".frame");
-        if (t && (w || (w = t.querySelector(":scope > [data-toybox-ink]")), !!w)) {
-          if (w.parentNode !== t && t.append(w), C !== t && (O?.disconnect(), C = t, typeof e.ResizeObserver == "function")) {
-            let n = w;
-            O = new e.ResizeObserver(() => J(n, t)), O.observe(t);
+      function Z() {
+        if (!h) return;
+        let r = f.querySelector(".frame");
+        if (r && ($ || ($ = r.querySelector(":scope > [data-toybox-ink]")), !!$)) {
+          if ($.parentNode !== r && r.append($), z !== r && (F?.disconnect(), z = r, typeof t.ResizeObserver == "function")) {
+            let n = $;
+            F = new t.ResizeObserver(() => Q(n, r)), F.observe(r);
           }
-          J(w, t);
+          Q($, r);
         }
       }
-      new e.MutationObserver(W).observe(s, { childList: true });
-      let D = () => i.documentElement.dataset.theme ?? "auto";
-      function B() {
-        for (let t of i.querySelectorAll(ue)) t.setAttribute("theme", D());
+      new t.MutationObserver(() => {
+        Z(), k();
+      }).observe(f, { childList: true });
+      function k() {
+        let r = xt(s);
+        if (!r) return;
+        let n = r?.querySelector?.(".portrait-img");
+        if (!n) throw new Error("the portrait box has no .portrait-img to show the portrait");
+        let i = E !== null;
+        r.classList?.toggle("has-portrait", i), i ? (n.getAttribute("src") !== E.src && n.setAttribute("src", E.src), n.setAttribute("alt", "Character portrait")) : (n.removeAttribute("src"), n.setAttribute("alt", ""));
+        let l = r.querySelector(".portrait-hit");
+        l && (l.setAttribute("title", i ? "Click to edit the portrait" : "Click to add a portrait"), l.setAttribute("aria-label", i ? "Edit character portrait" : "Add character portrait"));
       }
-      new e.MutationObserver(B).observe(i.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-      function K() {
-        let t = a.openSide();
-        N.setAttribute("side", t), he(t), z();
+      async function Tt(r) {
+        return r ? Ct(await d.get(r)) : null;
       }
-      a.onChange(K);
-      function he(t) {
-        let n = ce.storageKey(e.location.pathname, $.id), o;
+      async function tt(r, n) {
+        if (!r) throw new Error("the page has no character key for the portrait");
+        n === null ? await d.del(r) : await d.set(r, n);
+      }
+      async function Mt(r, n) {
+        let i;
         try {
-          o = e.localStorage.getItem(n);
+          i = await Tt(r);
+        } catch (l) {
+          if (n !== _) return;
+          E = null, k(), b(`Could not read the character's portrait: ${l.message}`);
+          return;
+        }
+        n === _ && (E = i, k());
+      }
+      function Bt() {
+        let r = T();
+        return r === "light" || r === "dark" ? r : typeof t.matchMedia == "function" && t.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      async function Dt(r) {
+        let n = r.querySelector(".portrait-img");
+        if (!n) throw new Error("the portrait box has no .portrait-img for the editor");
+        let i = n.getBoundingClientRect().width, l = Ae(r, i), w = A, O = E, st = await e.editImage(n, { notch: l, state: O ? { images: O.images, strokes: O.strokes } : { images: [], strokes: [] }, theme: Bt() });
+        if (st === null) return;
+        let ct = qe(st);
+        if (!w) throw new Error("the page has no character key for the portrait");
+        try {
+          await tt(w, ct);
+        } catch (zt) {
+          throw A === w && k(), zt;
+        }
+        A === w && (E = ct, k());
+      }
+      f.addEventListener("click", (r) => {
+        let n = r.target?.closest?.(".portrait-hit");
+        if (!n || !f.contains(n)) return;
+        let i = n.closest?.("[data-portrait]") ?? xt(s);
+        i && (r.preventDefault(), Dt(i).catch((l) => b(`Could not edit the portrait: ${l.message}`)));
+      }), t.addEventListener("afterprint", k);
+      let T = () => s.documentElement.dataset.theme ?? "auto";
+      function et() {
+        for (let r of s.querySelectorAll(qt)) r.setAttribute("theme", T());
+      }
+      new t.MutationObserver(et).observe(s.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      function rt() {
+        let r = a.openSide();
+        C.setAttribute("side", r), jt(r), nt();
+      }
+      a.onChange(rt);
+      function jt(r) {
+        let n = Nt.storageKey(t.location.pathname, u.id), i;
+        try {
+          i = t.localStorage.getItem(n);
         } catch {
           return;
         }
-        let c = ce.placeFor(o, t, { width: e.innerWidth, height: e.innerHeight });
-        c !== null && (e.localStorage.setItem(n, JSON.stringify(c)), $.removeAttribute("panel"), $.setAttribute("panel", "floating"));
+        let l = Nt.placeFor(i, r, { width: t.innerWidth, height: t.innerHeight });
+        l !== null && (t.localStorage.setItem(n, JSON.stringify(l)), u.removeAttribute("panel"), u.setAttribute("panel", "floating"));
       }
-      function de(t) {
+      function Jt(r) {
         try {
-          return e.localStorage.getItem(`toybox.draw-layer.place.${e.location.pathname}#${xe("ink", t.id)}`) !== null;
+          return t.localStorage.getItem(`toybox.draw-layer.place.${t.location.pathname}#${Se("ink", r.id)}`) !== null;
         } catch {
           return false;
         }
       }
-      function z() {
-        f && !de(f) && f.setAttribute("corner", a.drawCorner());
+      function nt() {
+        h && !Jt(h) && h.setAttribute("corner", a.drawCorner());
       }
-      let F = (t, n, o) => o == null || o === "" ? t.removeAttribute(n) : t.setAttribute(n, o);
-      function E() {
-        let t = i.getElementById("sheet");
-        if (t) {
-          for (let n of t.querySelectorAll("[data-roll-ab]")) {
-            let o = n.dataset.rollAb, c = t.querySelector(`[data-path="ab.${o}"]`), b = le.attributesForAbility(o, c ? c.textContent : "");
-            F(n, "data-roll", b.roll), F(n, "data-roll-label", b.label), n.title = b.title, n.setAttribute("aria-label", b.title);
+      let M = (r, n, i) => i == null || i === "" ? r.removeAttribute(n) : r.setAttribute(n, i);
+      function R() {
+        let r = s.getElementById("sheet");
+        if (r) {
+          for (let n of r.querySelectorAll("[data-roll-ab]")) {
+            let i = n.dataset.rollAb, l = r.querySelector(`[data-path="ab.${i}"]`), w = Ot.attributesForAbility(i, l ? l.textContent : "");
+            M(n, "data-roll", w.roll), M(n, "data-roll-label", w.label), n.title = w.title, n.setAttribute("aria-label", w.title);
           }
-          for (let n of t.querySelectorAll("[data-roll-weapon]")) {
-            let o = t.querySelector('[data-path="weapon"]'), c = le.attributesForWeapon(o ? o.textContent : "");
-            F(n, "data-roll", c.roll), F(n, "data-roll-label", c.label), n.title = c.title, n.setAttribute("aria-label", c.title);
+          for (let n of r.querySelectorAll("[data-roll-weapon]")) {
+            let i = r.querySelector('[data-path="weapon"]'), l = Ot.attributesForWeapon(i ? i.textContent : "");
+            M(n, "data-roll", l.roll), M(n, "data-roll-label", l.label), n.title = l.title, n.setAttribute("aria-label", l.title);
           }
         }
       }
-      i.addEventListener("click", (t) => {
-        let n = t.target.closest?.("[data-roll-ab], [data-roll-weapon]");
-        !n || !v.contains(n) || (E(), !n.hasAttribute("data-roll") && (t.preventDefault(), t.stopPropagation(), y(n.title || "That field has nothing to roll.")));
-      }, true), i.addEventListener("input", (t) => {
-        v.contains(t.target) && E();
-      }, true), i.addEventListener("change", (t) => {
-        v.contains(t.target) && E();
-      }, true), new e.MutationObserver(E).observe(v, { childList: true, subtree: true }), E();
-      let pe = u("inkSlot"), me = u("pagesSlot");
-      K();
-      function ye(t) {
-        if (O?.disconnect(), O = null, C = null, w = null, f?.remove(), p?.remove(), f = p = null, S = t, !S) return y("This address names no character, so nothing drawn here is kept."), Promise.resolve();
-        let n = ie(S);
-        f = i.createElement("draw-layer"), f.id = n.ink, f.setAttribute("for", h), f.setAttribute("toggles-scope", "browser"), f.setAttribute("label", "Scribble"), z(), p = i.createElement("toy-pages"), p.id = n.pages, p.setAttribute("buttons", "none");
-        let o = () => {
-          typeof p?.pages == "function" && p.pages().then((b) => {
-            p && p.toggleAttribute("data-empty", b.length === 0);
+      s.addEventListener("click", (r) => {
+        let n = r.target.closest?.("[data-roll-ab], [data-roll-weapon]");
+        !n || !x.contains(n) || (R(), !n.hasAttribute("data-roll") && (r.preventDefault(), r.stopPropagation(), b(n.title || "That field has nothing to roll.")));
+      }, true), s.addEventListener("input", (r) => {
+        x.contains(r.target) && R();
+      }, true), s.addEventListener("change", (r) => {
+        x.contains(r.target) && R();
+      }, true), new t.MutationObserver(R).observe(x, { childList: true, subtree: true }), R();
+      let Kt = p("inkSlot"), Wt = p("pagesSlot");
+      rt();
+      function _t(r) {
+        F?.disconnect(), F = null, z = null, $ = null, h?.remove(), m?.remove(), h = m = null, A = r;
+        let n = ++_;
+        if (E = null, k(), !A) return b("This address names no character, so nothing drawn here is kept."), Promise.resolve();
+        let i = Rt(A);
+        h = s.createElement("draw-layer"), h.id = i.ink, h.setAttribute("for", g), h.setAttribute("toggles-scope", "browser"), h.setAttribute("label", "Scribble"), nt(), m = s.createElement("toy-pages"), m.id = i.pages, m.setAttribute("buttons", "none");
+        let l = () => {
+          typeof m?.pages == "function" && m.pages().then((O) => {
+            m && m.toggleAttribute("data-empty", O.length === 0);
           }).catch(() => {
           });
         };
-        p.setAttribute("data-empty", ""), p.addEventListener("pages-change", o), p.ready?.then(o).catch(() => {
-        }), f.setAttribute("theme", D()), p.setAttribute("theme", D()), pe.append(f);
-        let c = f;
-        return Promise.resolve(c.ready).then((b) => {
-          c === f && (w = typeof b?.overlay == "function" ? b.overlay() : null, W());
+        m.setAttribute("data-empty", ""), m.addEventListener("pages-change", l), m.ready?.then(l).catch(() => {
+        }), h.setAttribute("theme", T()), m.setAttribute("theme", T()), Kt.append(h);
+        let w = h;
+        return Promise.resolve(w.ready).then((O) => {
+          w === h && ($ = typeof O?.overlay == "function" ? O.overlay() : null, Z());
         }).catch(() => {
-        }), me.append(p), Promise.resolve();
+        }), Wt.append(m), Mt(A, n);
       }
-      function q() {
-        let t = Oe(e.location.search);
-        return t === S && f || (k = ye(t)), k;
+      function B() {
+        let r = Ee(t.location.search);
+        return r === A && h || (q = _t(r)), q;
       }
-      for (let t of ["click", "change", "focusout"]) i.addEventListener(t, () => e.setTimeout(q, 0));
-      i.addEventListener("inkvein:character", () => q());
-      async function V(t) {
-        let n = await t.ready;
-        if (!n || typeof n.restored != "function") throw new Error(`<${t.localName}> did not start`);
+      for (let r of ["click", "change", "focusout"]) s.addEventListener(r, () => t.setTimeout(B, 0));
+      s.addEventListener("inkvein:character", () => B());
+      async function ot(r) {
+        let n = await r.ready;
+        if (!n || typeof n.restored != "function") throw new Error(`<${r.localName}> did not start`);
         await n.restored();
       }
-      r.onSaveFile(() => {
-        let t = d && typeof d.query == "function" ? d.query() : e.location.search;
-        return Ne({ query: t, portrait: null });
-      }), r.onOpenFile(async () => {
-      });
-      async function G() {
-        let t = i.title, n = j().querySelector('[data-path="name"]');
-        i.title = Re(n ? n.textContent.trim() : "").replace(/\.json$/, "");
-        let o;
+      e.onSaveFile(() => {
+        let r = c && typeof c.query == "function" ? c.query() : t.location.search;
+        return $e({ query: r, portrait: E });
+      }), e.onOpenFile(async (r) => {
+        let n = ke(r), i = A;
+        if (!i) throw new Error("the opened character file has no character key on this page");
+        A === i && (E = n.portrait, k());
         try {
-          o = await r.saveFile();
-        } finally {
-          i.title = t;
+          await tt(i, n.portrait);
+        } catch (l) {
+          b(`Could not save the character's portrait: ${l.message}`);
         }
-        return y(`Saved ${o}.`), o;
+      });
+      async function at() {
+        await q;
+        let r = s.title, n = L().querySelector('[data-path="name"]');
+        s.title = Ne(n ? n.textContent.trim() : "").replace(/\.json$/, "");
+        let i;
+        try {
+          i = await e.saveFile();
+        } finally {
+          s.title = r;
+        }
+        return b(`Saved ${i}.`), i;
       }
-      async function H(t) {
+      async function it(r) {
         let n;
         try {
-          n = ke(await t.text());
-        } catch (c) {
-          y(`${t.name} could not be opened: ${c.message}`);
+          n = Oe(await r.text());
+        } catch (l) {
+          b(`${r.name} could not be opened: ${l.message}`);
           return;
         }
-        if (typeof l == "function" ? l(n.query) : n.query !== e.location.search && e.history.replaceState(null, "", e.location.pathname + n.query), await q(), !S) throw new Error(`${t.name}'s link names no character`);
-        await Promise.all([V(f), V(p)]);
-        let o = qe(n.elements, ie(S));
+        if (typeof o == "function" ? o(n.query) : n.query !== t.location.search && t.history.replaceState(null, "", t.location.pathname + n.query), await B(), !A) throw new Error(`${r.name}'s link names no character`);
+        await Promise.all([ot(h), ot(m)]);
+        let i = Re(n.elements, Rt(A));
         try {
-          await r.openFile(new e.Blob([Fe({ ...n, portrait: null, page: e.location.pathname, elements: o })]));
-        } catch (c) {
-          y(`${t.name} could not be opened: ${c.message}`);
+          await e.openFile(new t.Blob([xe({ ...n, page: t.location.pathname, elements: i })]));
+        } catch (l) {
+          b(`${r.name} could not be opened: ${l.message}`);
           return;
         }
-        y(`Opened ${t.name}.`);
+        b(`Opened ${r.name}.`);
       }
-      return u("saveCharacter").addEventListener("click", () => {
-        G().catch((t) => y(`Could not save: ${t.message}`));
-      }), u("openCharacter").addEventListener("change", (t) => {
-        let n = t.target.files[0];
-        t.target.value = "", n && H(n).catch((o) => y(`Could not open ${n.name}: ${o.message}`));
-      }), u("diceOpen").addEventListener("click", () => N.open()), u("toysOpen").addEventListener("click", () => {
-        let t = $.shadowRoot?.querySelector('[part~="launcher"]');
-        if (!t) throw new Error("<toy-drawer> has no launcher part to open its window");
-        t.click();
-      }), e.navigator.storage?.persist && e.navigator.storage.persist().catch(() => {
-      }), B(), q(), { saveFile: G, openFile: H, whenSettled: () => k, elements: () => ({ ink: f, pages: p }), portrait: () => null, refreshLinks: E };
+      return p("saveCharacter").addEventListener("click", () => {
+        at().catch((r) => b(`Could not save: ${r.message}`));
+      }), p("openCharacter").addEventListener("change", (r) => {
+        let n = r.target.files[0];
+        r.target.value = "", n && it(n).catch((i) => b(`Could not open ${n.name}: ${i.message}`));
+      }), p("diceOpen").addEventListener("click", () => C.open()), p("toysOpen").addEventListener("click", () => {
+        let r = u.shadowRoot?.querySelector('[part~="launcher"]');
+        if (!r) throw new Error("<toy-drawer> has no launcher part to open its window");
+        r.click();
+      }), t.navigator.storage?.persist && t.navigator.storage.persist().catch(() => {
+      }), et(), B(), { saveFile: at, openFile: it, whenSettled: () => q, elements: () => ({ ink: h, pages: m }), portrait: () => E, refreshLinks: R };
     }
-    fe.exports = { start: Ie, TOYBOX_TAGS: ue };
+    Lt.exports = { start: Fe, TOYBOX_TAGS: qt, PORTRAIT_DB: Ft, PORTRAIT_STORE: Pt, createPortraitStore: It };
   });
-  return Le();
+  return Pe();
 })();</script>
 <script>(function() {
   "use strict";
